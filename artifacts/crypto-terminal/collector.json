@@ -1,0 +1,6 @@
+{
+  "symbols": ["BTC/USD", "ETH/USD", "SOL/USD"],
+  "timeframe": "1m",
+  "interval_seconds": 15,
+  "retention_bars": 4000
+}

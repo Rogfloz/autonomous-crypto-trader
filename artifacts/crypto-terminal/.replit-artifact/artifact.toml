@@ -1,0 +1,23 @@
+kind = "web"
+previewPath = "/"
+title = "Autonomous Crypto Trader by AJS Innovation$"
+description = "Owner-only Python crypto terminal with durable PostgreSQL paper trading and a supervised background worker."
+version = "1.0.0"
+id = "artifacts/crypto-terminal"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/", "/api/__clerk" ]
+localPort = 18109
+
+[services.development]
+run = "python service.py"
+
+[services.production]
+build = "pnpm exec vite build"
+run = "python service.py"
+
+[services.env]
+PORT = "18109"
+BASE_PATH = "/"

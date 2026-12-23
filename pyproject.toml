@@ -1,0 +1,17 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "ccxt>=4.5.85",
+    "numpy>=2.2.6",
+    "openai>=3.26.1",
+    "pandas>=2.3.3",
+    "pandas-ta>=0.4.71b0",
+    "plotly>=7.1.0",
+    "psycopg[binary]>=3.3.6",
+    "pydantic>=2.13.5",
+    "streamlit>=1.65.0",
+    "streamlit-lightweight-charts>=0.7.20",
+]

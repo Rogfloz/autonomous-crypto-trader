@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@layer theme, base, clerk, components, utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--foreground));
+  --color-popover: hsl(var(--card));
+  --color-popover-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--border));
+  --color-ring: hsl(var(--primary));
+  --color-up: hsl(var(--up));
+  --color-down: hsl(var(--down));
+  --font-sans: 'Space Grotesk', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+}
+
+:root, .dark {
+  --background: 229 29% 10%;      /* #131722 */
+  --foreground: 220 20% 88%;
+  --card: 226 24% 14%;
+  --secondary: 226 22% 17%;
+  --muted: 226 22% 17%;
+  --muted-foreground: 222 12% 58%;
+  --accent: 226 22% 20%;
+  --border: 226 18% 22%;
+  --primary: 217 90% 61%;          /* TV blue #2962ff-ish */
+  --primary-foreground: 229 29% 8%;
+  --destructive: 0 72% 60%;
+  --up: 173 63% 45%;              /* #26a69a */
+  --down: 0 79% 63%;              /* #ef5350 */
+}
+
+* { border-color: hsl(var(--border)); }
+html, body, #root { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(hsl(var(--border) / .45) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / .45) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes blink { 50% { opacity: .25; } }
+.blink { animation: blink 1.6s steps(2) infinite; }
+
+.cl-formFieldInput::placeholder { color: hsl(222 12% 50%); opacity: 1; }
+.cl-formButtonPrimary:hover { filter: brightness(1.1); }
+.cl-socialButtonsBlockButton:hover { background: hsl(226 22% 20%) !important; }
